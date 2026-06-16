@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>毛孩鮮食館｜寵物飼料銷售網</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --main:#ff8f3d;
+      --dark:#2f2a26;
+      --soft:#fff7ef;
+    }
+    body{
+      font-family:"Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--dark);
+      background:#fff;
+    }
+    .navbar-brand{font-weight:800; letter-spacing:.5px;}
+    .hero{
+      min-height:82vh;
+      background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color:#fff;
+      display:flex;
+      align-items:center;
+    }
+    .hero h1{font-size:clamp(2.3rem,5vw,4.7rem); font-weight:900;}
+    .hero p{font-size:1.15rem; max-width:620px;}
+    .btn-main{background:var(--main); color:#fff; border:none; font-weight:700;}
+    .btn-main:hover{background:#e97822; color:#fff;}
+    .section-title{font-weight:900;}
+    .category-card,.product-card,.feature-card{border:0; border-radius:22px; overflow:hidden; box-shadow:0 12px 35px rgba(0,0,0,.08); transition:.25s;}
+    .category-card:hover,.product-card:hover,.feature-card:hover{transform:translateY(-6px);}
+    .category-card img{height:230px; object-fit:cover;}
+    .product-card img{height:240px; object-fit:cover;}
+    .price{color:var(--main); font-size:1.35rem; font-weight:900;}
+    .badge-soft{background:var(--soft); color:#b85d15;}
+    .feature-icon{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft);font-size:1.7rem;margin-bottom:1rem;}
+    .promo{background:linear-gradient(135deg,#fff7ef,#ffe2c5); border-radius:28px;}
+    footer{background:#211d1a;color:#eee;}
+    footer a{color:#eee;text-decoration:none;}
+    .cart-box{position:fixed; right:18px; bottom:18px; z-index:20; box-shadow:0 12px 30px rgba(0,0,0,.25);}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#">🐾 毛孩鮮食館</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#products">商品</a></li>
+          <li class="nav-item"><a class="nav-link" href="#category">分類</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">品牌理念</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">聯絡我們</a></li>
+        </ul>
+        <button class="btn btn-main ms-lg-3" onclick="scrollToProducts()">立即選購</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge rounded-pill text-bg-light mb-3 px-3 py-2">天然配方｜安心飼料｜快速配送</span>
+      <h1>給毛孩一碗<br>健康又美味的日常</h1>
+      <p class="my-4">嚴選犬貓主食、無穀飼料、凍乾零食與營養補給，讓每一餐都吃得安心。</p>
+      <div class="d-flex gap-3 flex-wrap">
+        <a href="#products" class="btn btn-main btn-lg px-4">查看熱銷商品</a>
+        <a href="#about" class="btn btn-outline-light btn-lg px-4">了解我們</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="py-5" id="category">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title">依毛孩需求快速挑選</h2>
+        <p class="text-muted">犬用、貓用、零食、保健，一次找齊。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card category-card">
+            <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="狗狗飼料">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">犬用主食</h5>
+              <p class="text-muted mb-0">幼犬、成犬、高齡犬完整營養配方。</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card category-card">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="貓咪飼料">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">貓用主食</h5>
+              <p class="text-muted mb-0">高蛋白、低敏、化毛與泌尿保健選擇。</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card category-card">
+            <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="寵物零食">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">零食與保健</h5>
+              <p class="text-muted mb-0">凍乾、潔牙骨、益生菌與營養補給。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light" id="products">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+        <div>
+          <h2 class="section-title mb-2">熱銷商品</h2>
+          <p class="text-muted mb-0">點擊加入購物車，可即時計算數量。</p>
+        </div>
+        <select class="form-select w-auto" id="filterSelect" onchange="filterProducts()">
+          <option value="all">全部商品</option>
+          <option value="dog">犬用</option>
+          <option value="cat">貓用</option>
+          <option value="snack">零食</option>
+        </select>
+      </div>
+
+      <div class="row g-4" id="productList">
+        <div class="col-md-6 col-lg-3 product-item" data-type="dog">
+          <div class="card product-card h-100">
+            <img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="鮮雞犬糧">
+            <div class="card-body p-4">
+              <span class="badge badge-soft mb-2">犬用</span>
+              <h5 class="fw-bold">鮮雞低敏犬糧 2kg</h5>
+              <p class="text-muted small">無穀配方，適合腸胃敏感犬。</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">NT$680</span>
+                <button class="btn btn-main btn-sm" onclick="addCart('鮮雞低敏犬糧')">加入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 product-item" data-type="cat">
+          <div class="card product-card h-100">
+            <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="鮭魚貓糧">
+            <div class="card-body p-4">
+              <span class="badge badge-soft mb-2">貓用</span>
+              <h5 class="fw-bold">鮭魚高蛋白貓糧 1.5kg</h5>
+              <p class="text-muted small">高肉含量，添加牛磺酸。</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">NT$590</span>
+                <button class="btn btn-main btn-sm" onclick="addCart('鮭魚高蛋白貓糧')">加入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 product-item" data-type="snack">
+          <div class="card product-card h-100">
+            <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="凍乾零食">
+            <div class="card-body p-4">
+              <span class="badge badge-soft mb-2">零食</span>
+              <h5 class="fw-bold">雞肉凍乾零食 120g</h5>
+              <p class="text-muted small">單一肉源，訓練獎勵好選擇。</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">NT$280</span>
+                <button class="btn btn-main btn-sm" onclick="addCart('雞肉凍乾零食')">加入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 product-item" data-type="dog">
+          <div class="card product-card h-100">
+            <img src="https://images.unsplash.com/photo-1601758174811-795d1f5a0728?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="潔牙骨">
+            <div class="card-body p-4">
+              <span class="badge badge-soft mb-2">犬用</span>
+              <h5 class="fw-bold">天然潔牙骨 30入</h5>
+              <p class="text-muted small">幫助清潔牙垢，維持口氣清新。</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">NT$360</span>
+                <button class="btn btn-main btn-sm" onclick="addCart('天然潔牙骨')">加入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="about">
+    <div class="container py-4">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80" class="img-fluid rounded-5 shadow" alt="寵物生活">
+        </div>
+        <div class="col-lg-6">
+          <h2 class="section-title">我們相信，吃得好才有好活力</h2>
+          <p class="text-muted mt-3">毛孩鮮食館專注於安心配方與清楚標示，協助飼主快速找到適合毛孩年齡、體型與健康需求的飼料。</p>
+          <div class="row g-3 mt-3">
+            <div class="col-sm-6"><div class="feature-card p-4 h-100"><div class="feature-icon">🥩</div><h6 class="fw-bold">高品質蛋白</h6><p class="small text-muted mb-0">嚴選雞肉、鮭魚與天然食材。</p></div></div>
+            <div class="col-sm-6"><div class="feature-card p-4 h-100"><div class="feature-icon">🚚</div><h6 class="fw-bold">快速出貨</h6><p class="small text-muted mb-0">訂單成立後快速安排配送。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container my-5">
+    <div class="promo p-5 text-center">
+      <h2 class="section-title">新會員首購 9 折</h2>
+      <p class="text-muted">輸入 Email 領取優惠碼與新品通知。</p>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="input-group input-group-lg">
+            <input type="email" class="form-control" placeholder="請輸入 Email">
+            <button class="btn btn-main" onclick="subscribe()">領取優惠</button>
+          </div>
+          <div id="subscribeMsg" class="mt-3 fw-bold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5" id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h4 class="fw-bold">🐾 毛孩鮮食館</h4>
+          <p class="text-white-50">寵物飼料、零食、保健用品銷售網站範例。</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="fw-bold">服務</h6>
+          <p class="mb-1"><a href="#products">商品列表</a></p>
+          <p class="mb-1"><a href="#category">商品分類</a></p>
+          <p class="mb-1"><a href="#about">品牌理念</a></p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="fw-bold">聯絡</h6>
+          <p class="text-white-50 mb-1">Email：service@example.com</p>
+          <p class="text-white-50 mb-1">電話：04-0000-0000</p>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="text-center text-white-50 mb-0">© 2026 毛孩鮮食館 Pet Food Shop</p>
+    </div>
+  </footer>
+
+  <button class="btn btn-main rounded-pill px-4 py-3 cart-box" onclick="showCart()">🛒 購物車 <span id="cartCount">0</span></button>
+
+  <script>
+    let cartCount = 0;
+    const cartItems = [];
+
+    function addCart(name){
+      cartCount++;
+      cartItems.push(name);
+      document.getElementById('cartCount').textContent = cartCount;
+      alert(name + ' 已加入購物車');
+    }
+
+    function showCart(){
+      if(cartItems.length === 0){
+        alert('購物車目前是空的');
+        return;
+      }
+      alert('購物車商品：\n' + cartItems.join('\n'));
+    }
+
+    function filterProducts(){
+      const value = document.getElementById('filterSelect').value;
+      const items = document.querySelectorAll('.product-item');
+      items.forEach(item => {
+        item.style.display = value === 'all' || item.dataset.type === value ? 'block' : 'none';
+      });
+    }
+
+    function subscribe(){
+      document.getElementById('subscribeMsg').textContent = '已送出！優惠碼 PET90 已為你保留。';
+    }
+
+    function scrollToProducts(){
+      document.getElementById('products').scrollIntoView({behavior:'smooth'});
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
